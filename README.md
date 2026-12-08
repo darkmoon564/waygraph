@@ -1,8 +1,8 @@
 # Waygraph
 
-Evidence-bearing "desire path" shortcuts learned from verified graph walks on Relate, with fail-closed SHA-256 invalidation when underlying relationships change.
+Bounded graph cursor on Relate that learns verified multi-hop shortcuts from agent walks—and fails closed with SHA-256 proofs when underlying relationships change.
 
-> **Instant Zero-Install Preview:** Open [`viewer/index.html`](viewer/index.html) in any browser to step through Cold Walk → Desire-Path Promotion → 1-Step Verified Jump → Live Edge Mutation (`SHORTCUT_STALE`) & Automatic Reroute over the real Relate documentation graph—or inspect the committed single-file store at [`data/relate/showcase.rl`](data/relate/showcase.rl).
+> **Instant Zero-Install Preview:** Open [`viewer/index.html`](viewer/index.html) (or try the [live Waygraph Studio](https://darkmoon564.github.io/waygraph/viewer/)) in any browser to step through Cold Walk → Shortcut Promotion → 1-Step Verified Jump → Live Edge Mutation (`SHORTCUT_STALE`) & Automatic Reroute over the real Relate documentation graph—or inspect the committed single-file store at [`data/relate/showcase.rl`](data/relate/showcase.rl).
 
 ---
 
@@ -14,7 +14,7 @@ AI agents navigating unfamiliar knowledge, architecture, or documentation graphs
 
 Waygraph gives agents a **bounded graph cursor over Relate**:
 - Agents discover starting entities via native Relate full-text search (`search_nodes`) and can only traverse active outgoing edges offered by the latest inspection (`follow_edge`).
-- Repeated verified walks (`>= 2` independent walks) promote into persistent **desire-path shortcuts** (`DPShortcut`) carrying ordered dependency edge IDs and a versioned SHA-256 semantic fingerprint.
+- Repeated verified walks (`>= 2` independent walks) promote into persistent **verified shortcuts** (`DPShortcut`) carrying ordered dependency edge IDs and a versioned SHA-256 semantic fingerprint.
 - Subsequent walks jump across promoted corridors in **1 verified step** (`take_shortcut`). If any underlying edge is disabled, deleted, retargeted, retyped, or semantically mutated, Waygraph **fails closed** (`SHORTCUT_STALE` with exact reason code) and the agent reroutes over live edges.
 
 ---
@@ -26,7 +26,7 @@ Waygraph gives agents a **bounded graph cursor over Relate**:
 - **What the graph models:**
   - **Dual Native + Provenance Entities:** All 4,133 Relate documentation entities carry both `:DPEntity` and their native domain labels (`:Page`, `:Capability`, `:Command`, `:Flag`, `:Example`, `:Section`, `:Term`, `:Surface`, `:CookbookRecipe`, `:Problem`, `:Index`), indexed by Relate's native `FULLTEXT INDEX dp_entity_ft`.
   - **Synced Native & Reified Facts:** All 9,148 documentation relationships are materialized both as native typed relationships (`:CITES`, `:DOCUMENTS`, `:HAS_EXAMPLE`, `:HAS_FLAG`, `:LINKS_TO`, etc.) for idiomatic Cypher inspection and as `:DPEdge` nodes (`DP_FROM` / `DP_TO`) for stable SHA-256 dependency identity. Controlled mutations keep both views in lockstep.
-  - **Materialized Desire Paths (`:DPShortcut`):** Connected via `(:DPEntity)-[:DP_SHORTCUT_FROM]->(:DPShortcut)-[:DP_SHORTCUT_TO]->(:DPEntity)` storing `status` (`CANDIDATE` | `VALID` | `STALE` | `DISABLED`), `walk_count`, `reuse_count`, ordered `evidence` edge IDs, `fingerprint` (SHA-256), and `validation_reason`.
+  - **Materialized Verified Shortcuts (`:DPShortcut`):** Connected via `(:DPEntity)-[:DP_SHORTCUT_FROM]->(:DPShortcut)-[:DP_SHORTCUT_TO]->(:DPEntity)` storing `status` (`CANDIDATE` | `VALID` | `STALE` | `DISABLED`), `walk_count`, `reuse_count`, ordered `evidence` edge IDs, `fingerprint` (SHA-256), and `validation_reason`.
 
 ---
 
@@ -42,7 +42,7 @@ python -m pip install -e '.[dev]'
 # 1. Verify the entire test suite (cursor, shortcuts, MCP stdio, showcase store, v2 benchmark)
 pytest -q
 
-# 2. Run the 3-regime Cold -> Warm Desire Paths -> Post-Mutation lifecycle benchmark
+# 2. Run the 3-regime Cold -> Warm Shortcuts -> Post-Mutation lifecycle benchmark
 waygraph lifecycle-bench
 
 # 3. Run the 8-scenario deterministic shortcut invalidation matrix (0 false-valid / 0 false-stale)
@@ -74,7 +74,7 @@ waygraph agent-eval \
   --resume
 ```
 
-Conditions: `waygraph` (adaptive desire paths), `cursor` (cold constrained cursor), and `native-cypher` (bounded read-only Cypher over native domain labels/relationships + `dp_entity_ft`).
+Conditions: `waygraph` (adaptive verified shortcuts), `cursor` (cold constrained cursor), and `native-cypher` (bounded read-only Cypher over native domain labels/relationships + `dp_entity_ft`).
 
 ---
 

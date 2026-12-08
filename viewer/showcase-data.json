@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "project": "Waygraph",
-  "subtitle": "Self-Evolving Desire Paths & Fail-Closed Evidence Shortcuts on Relate 1.2.0",
+  "subtitle": "Adaptive Verified Shortcuts & Fail-Closed SHA-256 Invalidation on Relate 1.2.0",
   "store": {
     "path": "data/relate/showcase.rl",
     "format": "Relate single-file store (.rl)",
@@ -145,7 +145,7 @@
       "tone": "cyan"
     },
     {
-      "phase": "Warm Desire Path Jump",
+      "phase": "Warm Verified Shortcut Jump",
       "badge": "Walk 3+",
       "cursor_steps": "1 step (-67%)",
       "mcp_tool_calls": "2 calls (-60%)",
@@ -2440,11 +2440,11 @@
     },
     {
       "id": "walk_2_promotion",
-      "badge": "Scenario 2 · Desire Path Promotion",
+      "badge": "Scenario 2 · Shortcut Promotion",
       "title": "Walk 2: Independent Verification -> VALID",
       "question": "Which CLI flag enforces safe read-only access when connecting an agent memory store over MCP?",
       "shortcut_id": "96d05698a30a5e65671f881c",
-      "summary": "A second independent session traverses the same 3-hop route with a fresh walk_id. Matching SHA-256 evidence promotes the CANDIDATE into a golden VALID Desire Path.",
+      "summary": "A second independent session traverses the same 3-hop route with a fresh walk_id. Matching SHA-256 evidence promotes the CANDIDATE into a golden VALID shortcut.",
       "metrics": {
         "mode": "Cold Walk #2",
         "cursor_steps": 3,
@@ -2501,7 +2501,7 @@
         {
           "step": 3,
           "tool": "save_shortcut",
-          "headline": "Promoted to VALID Desire Path!",
+          "headline": "Promoted to VALID Shortcut!",
           "detail": "Live SHA-256 `c34c45f3dbe1a205…` matches Walk 1's fingerprint with a distinct `observation_id`. Relate promotes `:DPShortcut` `96d05698a30a…` to `VALID` (`walk_count=2`).",
           "current_node": "Flag:read-only",
           "visited_nodes": [
@@ -2534,7 +2534,7 @@
       "title": "Walk 3: 1-Step Shortcut Jump + SHA-256 Receipt",
       "question": "Which CLI flag enforces safe read-only access when connecting an agent memory store over MCP?",
       "shortcut_id": "96d05698a30a5e65671f881c",
-      "summary": "On subsequent queries from Agent memory, the cursor offers the VALID desire path immediately. `take_shortcut` re-verifies all 3 edges in Relate and compresses 3 hops into 1 cursor step.",
+      "summary": "On subsequent queries from Agent memory, the cursor offers the VALID shortcut immediately. `take_shortcut` re-verifies all 3 edges in Relate and compresses 3 hops into 1 cursor step.",
       "metrics": {
         "mode": "Warm Reuse",
         "cursor_steps": 1,

@@ -6,7 +6,7 @@
 
 ### 0:00–0:15 — The Problem & Pitch
 - **Visual:** Open `viewer/index.html` (**Waygraph Studio**) showing the 4,133-entity / 9,148-relationship Relate documentation graph.
-- **Narration:** *"AI agents exploring unfamiliar graphs either burn tokens rewriting Cypher from scratch or rely on stale caches that silently lie when facts change. Waygraph brings urban-planning desire paths to Relate 1.2.0: bounded cursor walks that promote repeated verified routes into SHA-256-fingerprinted shortcuts—and fail closed the instant an underlying edge mutates."*
+- **Narration:** *"AI agents exploring unfamiliar graphs either burn tokens rewriting Cypher from scratch or rely on stale caches that silently lie when facts change. Waygraph gives agents a bounded cursor on Relate 1.2.0 that promotes repeated verified walks into SHA-256-fingerprinted shortcuts—and fails closed the instant an underlying edge mutates."*
 
 ### 0:15–0:45 — Walk 1 (`CANDIDATE`) → Walk 2 (`VALID` Promotion) → Walk 3 (`1-Step Jump`)
 - **Visual:** Click through **Scenario 1** (`Walk 1: Bounded Exploration -> CANDIDATE`), **Scenario 2** (`VALID` golden arc appears at `walk_count = 2`), and **Scenario 3** (`1-Step Shortcut Jump + SHA-256 Receipt` — `3` hops compressed into `1` cursor step, `-67%` steps).
@@ -20,7 +20,7 @@
 - **Visual:** Terminal split:
   1. Inspect committed `data/relate/showcase.rl` (`MATCH (s:DPShortcut) RETURN s.status, s.walk_count, s.reuse_count, s.validation_reason`).
   2. Run `waygraph lifecycle-bench` showing `Cold 72 steps -> Warm 48 steps (-33.3%)`, **`Naive Cache 5/5 false-valid` vs. `Waygraph 0 false-valid, 4/4 live reroutes`**, and `pytest -q` (`50+ passed`).
-- **Narration:** *"Everything lives natively in Relate 1.2.0—dual domain labels, full-text search, and a committed single-file `showcase.rl` store. On our 24-question multi-hop benchmark, desire paths cut steady-state steps by 33% with zero stale acceptances versus 5-for-5 staleness on a naive cache."*
+- **Narration:** *"Everything lives natively in Relate 1.2.0—dual domain labels, full-text search, and a committed single-file `showcase.rl` store. On our 24-question multi-hop benchmark, verified shortcuts cut steady-state steps by 33% with zero stale acceptances versus 5-for-5 staleness on a naive cache."*
 
 ### 1:45–1:55 — Close
 - **Visual:** GitHub repo (`github.com/darkmoon564/waygraph`) with green Python 3.11–3.13 CI badges.

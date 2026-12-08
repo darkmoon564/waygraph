@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Waygraph Studio — evidence-bearing desire paths on Relate</title>
+<title>Waygraph Studio — verified self-invalidating shortcuts on Relate</title>
 <style>
 :root{--bg:#0a0e14;--panel:#111826;--panel2:#0d1320;--line:#1e2a3d;--txt:#d6e0ee;--dim:#7f8da3;--cyan:#22d3ee;--green:#34d399;--gold:#fbbf24;--amber:#f59e0b;--red:#f43f5e;--violet:#a78bfa}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
@@ -75,7 +75,7 @@ code,pre{font:12px ui-monospace,Consolas,monospace}pre{background:#080c14;border
       <svg id="svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg>
       <div id="legend">
         <span><i style="border-color:#34d399"></i>walked edge</span>
-        <span><i style="border-color:#fbbf24"></i>VALID desire path</span>
+        <span><i style="border-color:#fbbf24"></i>VALID shortcut</span>
         <span><i style="border-color:#f59e0b;border-top-style:dashed"></i>CANDIDATE</span>
         <span><i style="border-color:#f43f5e;border-top-style:dotted"></i>STALE (rejected)</span>
         <span><i style="border-color:#a78bfa"></i>live reroute</span>
@@ -178,7 +178,7 @@ function draw(){
   var focus=scById(cur.sel||sc.shortcut_id);
   if(focus){var es=effStatus(focus);
     if(es.status==='STALE'){var rr=reroute(focus);if(rr)rr.edges.forEach(function(id){var e=EDGES[id],a=NODES[e.source],b=NODES[e.target];if(a&&b)el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,'class':'edge reroute'},g)})}}
-  /* desire-path arcs */
+  /* verified shortcut arcs */
   D.shortcuts.forEach(function(s){var a=NODES[s.origin],b=NODES[s.target];if(!a||!b)return;var es=effStatus(s);
     var mx=(a.x+b.x)/2,my=(a.y+b.y)/2-Math.min(140,Math.abs(a.x-b.x)*.25+50);
     var p=el('path',{d:'M'+a.x+','+a.y+' Q'+mx+','+my+' '+b.x+','+b.y,'class':'arc '+es.status,'style':'cursor:pointer'},g);
